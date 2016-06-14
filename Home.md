@@ -24,7 +24,7 @@ specify.  And further it is also the name with which you request the parser to g
 
 What else can be done?
 
-The many different [[-t types]].
+The many different [[Argument Types]].
 
 How to specify [[Single character argument names]], [[Full word or phrase argument names]], [[CamelCaps for argument names]], and even [[Metaphone for argument names]].
 

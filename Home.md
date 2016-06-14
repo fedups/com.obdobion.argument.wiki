@@ -41,8 +41,8 @@ Put [[Comments in command-line arguments]] for [[Included files of arguments]].
 Allow the user to [[Enter multiple values for an argument]], [[Require an argument]] to be entered by the user, require the user to use [[Case-sensitive values for arguments]], provide a [[Default Value for arguments]], require the user's
 [[Input to be from a range]] of possible values, use a [[REGEX to validate argument values]], require the user to [[Choose a value from a list]],  or to [[Choose a value from an Enum list]].
 
-Some arguments can be [[Unnamed Arguments for ease of input]].
+Some arguments can be [[Unnamed Arguments for ease of input]].  The user can also [[Reset the argument to Default]] for cases where [[Included files of arguments]] have arguments set that are not wanted this time.
 
-Your programs arguments are self-documented via the [[Help results]].
+Your program's arguments are self-documented via the [[Help results]].
 
 Argument can [[Generate Java Code]] for you so that you can take full advantage of the advanced features (especially variable processing) with little effort.

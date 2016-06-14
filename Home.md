@@ -39,7 +39,7 @@ After parsing the user's input your program can [[Access argument values using g
 Put [[Comments in command-line arguments]] for [[Included files of arguments]].
 
 Allow the user to [[Enter multiple values for an argument]], [[Require an argument]] to be entered by the user, require the user to use [[Case-sensitive values for arguments]], provide a [[Default Value for arguments]], require the user's
-[[Input to be from a range]] of possible values, use a [[[REGEX to validate argument values]], require the user to [[Choose a value from a list]],  or to [[Choose a value from an Enum list]].
+[[Input to be from a range]] of possible values, use a [[REGEX to validate argument values]], require the user to [[Choose a value from a list]],  or to [[Choose a value from an Enum list]].
 
 Some arguments can be [[Unnamed Arguments for ease of input]].
 

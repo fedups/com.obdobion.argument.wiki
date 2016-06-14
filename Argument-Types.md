@@ -8,7 +8,7 @@
 
 [[Type pattern]] sets up a regular expression argument associated with the Java Pattern class.
 
-[[Type date]] sets up a date argument associated with a [[calendar]] instance.
+[[Type date]] sets up a date argument associated with a [calendar](https://github.com/fedup41/calendar/wiki) instance.
 
 [[Type long]] sets up a long interger argument.
 
@@ -22,7 +22,7 @@
 
 [[Type boolean]] sets up a boolean argument.
 
-[[Type equ]] sets up an argument for allow [[algrebrain]] equations to be entered.
+[[Type equ]] sets up an argument for allow [algebrain equations](https://github.com/fedup41/algebrain/wiki) to be entered.
 
 [[Type begin]] starts the definition of an embedded parser.
 

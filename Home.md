@@ -32,15 +32,17 @@ How to specify [[Single character argument names]], [[Full word or phrase argume
 
 Allow your user to enter [[Arguments to your program from the command-line]], [[Arguments to your program from an XML file]] or [[Arguments to your program from a properties file]].
 
-After parsing the user's input your program can [[Access argument values using getValue()]], [[Access argument values using variables]].
+After parsing the user's input your program can [[Access argument values using getValue()]] or [[Access argument values using variables]].
 
 [[Define embedded parsers]] to provide a rich set of arguments for your program.
 
 Put [[Comments in command-line arguments]] for [[Included files of arguments]].
 
-Allow the user to [[Enter multiple values for an argument]], [[Require an argument]] to be enter by the user, require the user to use [[Case-sensitive values for arguments]], provide a [[Default Value for arguments]], require the users
-[[Input to be from a range] of possible values, use a [REGEX to validate argument values]], require the user to [[Choose a value from a list]],  [[Choose a value from an Enum list]].
+Allow the user to [[Enter multiple values for an argument]], [[Require an argument]] to be entered by the user, require the user to use [[Case-sensitive values for arguments]], provide a [[Default Value for arguments]], require the user's
+[[Input to be from a range]] of possible values, use a [REGEX to validate argument values]], require the user to [[Choose a value from a list]],  or to [[Choose a value from an Enum list]].
 
 Some arguments can be [[Unnamed Arguments for ease of input]].
 
 Your programs arguments are self-documented via the [[Help results]].
+
+Argument can [[Generate Java Code]] for you so that you can take full advantage of the advanced features (especially variable processing) with little effort.

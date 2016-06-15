@@ -2,7 +2,7 @@
 written a program called "yourProgram" and that it will need to do something special if the users also enters the `--tail` argument.  "argument" is a library that makes handling this type
 of command line interaction very easy to implement.
 
-This is a very easy tutorial to set up the previous example.
+This is a very easy tutorial to set up the previous example.  There are many other [[Argument Examples]] in this wiki.
 
 In the "main" method in your program (line#1), or somewhere similar, you would need to create an instance of the CmdLine class (line#2), tell it to compile the command line arguments you want to
 allow (line#3), and then ask it to parse the command line that your program received (line#4).

@@ -1,5 +1,3 @@
-[[Home]]
-
-[[Basics]]
-
-[[Syntax]]
+* [[Home]]
+* [[Basics]]
+* [[Syntax]]

@@ -21,28 +21,3 @@ Line#3 defines what you want the parser to recognize and line#4 tells that parse
 
 You will notice that line#3 has you specifying the parser using `-t` and `-k`.  `-t` is the type of command line argument and `-k` is the name for it that the user of your program will
 specify.  And further it is also the name with which you request the parser to give you its value after parsing (see line#4), `cmdline.arg("--tail")`.
-
-What else can be done?
-
-The many different [[Argument Types]].
-
-How to specify [[Single character argument names]], [[Full word or phrase argument names]], [[CamelCaps for argument names]], and even [[Metaphone for argument names]].
-
-[[Define your parser with argument notation]] or [[Define your parser with code]].
-
-Allow your user to enter [[Arguments to your program from the command-line]], [[Arguments to your program from an XML file]] or [[Arguments to your program from a properties file]].
-
-After parsing the user's input your program can [[Access argument values using getValue()]] or [[Access argument values using variables]].
-
-[[Define embedded parsers]] to provide a rich set of arguments for your program.
-
-Put [[Comments in command-line arguments]] for [[Included files of arguments]].
-
-Allow the user to [[Enter multiple values for an argument]], [[Require an argument]] to be entered by the user, require the user to use [[Case-sensitive values for arguments]], provide a [[Default Value for arguments]], require the user's
-[[Input to be from a range]] of possible values, use a [[REGEX to validate argument values]], require the user to [[Choose a value from a list]],  or to [[Choose a value from an Enum list]].
-
-Some arguments can be [[Unnamed Arguments for ease of input]].  The user can also [[Reset the argument to Default]] for cases where [[Included files of arguments]] have arguments set that are not wanted this time.
-
-Your program's arguments are self-documented via the [[Help results]].
-
-Argument can [[Generate Java Code]] for you so that you can take full advantage of the advanced features (especially variable processing) with little effort.

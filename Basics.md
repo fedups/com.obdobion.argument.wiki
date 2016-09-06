@@ -124,7 +124,7 @@ Argument will then take all file names after the `--inputFiles` argument and pop
 
 It is also likely that you may want to limit the number if files that your program will accept.
 
-    @Arg(multiMin=1, multiMax=3)
+    @Arg(multimin=1, multimax=3)
     private List<File> inputFiles;
 
 You will notice that 1, 2, or 3 files can be entered.  But also noticed that I changed it from an array to a List.  Argument will deal with either just fine.

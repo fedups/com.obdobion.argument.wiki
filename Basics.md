@@ -36,7 +36,10 @@ Every argument needs a name - well almost.  There is the possibility that the ar
 
 It is this name (or lack thereof) that the user of your command-line will need to know in order to specify a value for the argument in the form of "`--<name> <value>`".
 
-There can be many different names that an argument can have at the same time.  The user at the command-line can use any of these alternatives and the result will be the same.
+There can be many different names that an argument can have at the same time.  The user at the command-line can use any of these alternatives and the result will be the same.  Lets use this simple annotation for an example.
+
+    @Arg(shortName='c', allowCamelCaps=true)
+    private boolean confirmExecution;
 
 1. A single character (`-c`). 
 1. A full word (`--confirmExecution`) 

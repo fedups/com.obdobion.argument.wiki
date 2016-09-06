@@ -6,7 +6,7 @@
     * [Full word argument names](#wordname)
     * [CamelCaps](#camelcaps)
     * [Metaphone](#metaphone)
-    * [Unnamed](*positional)
+    * [Unnamed](#positional)
 * [Multiple value arguments](#multi)
 * [Verification of User Input](#verification)
     * [Required](#required)

@@ -61,7 +61,9 @@ And the user would enter it like this for 3 keys.
 
     >... --key(field1, ASC)(field2, DESC)(anotherField)
 
-Commas are optional, btw.  Every set of parenthesis create an additional element in the array.
+Commas are optional, btw.  Every set of parentheses create an additional element in the array.  Argument is nothing if not flexible.  The user could also get the exact same results with this command by being more explicit.
+
+    >... --key(field1, ASC) --key(field2, DESC) --key(anotherField)
 
 <h2 name="sources">Argument input from many sources</h2>
 

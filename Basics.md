@@ -7,7 +7,6 @@
     * [CamelCaps](#camelcaps)
     * [Metaphone](#metaphone)
     * [Unnamed](*positional)
-* [Embedded Parsers](#embedded)
 * [Multiple value arguments](#multi)
 * [Verification of User Input](#verification)
     * [Required](#required)
@@ -19,6 +18,7 @@
     * [In List](#inlist)
     * [In Enum List](#enum)
 * [Self-documenting Help](#help)
+* [Embedded Parsers](#embedded)
 * [Argument input from other sources](#sources)
     * [Command Line](#commandline)
     * [XML](#xml)
@@ -121,9 +121,23 @@ A good example of needing a position (unnamed) argument is when your program doe
 
 You can have more than one positional argument in your program; they are processed in the order they are defined.  The parser of Argument essentially processes all named arguments and what is left is either positional or an error.  Each positional argument takes what it needs from what is left.
 
-<h2 id="embedded">Embedded Parsers</h2>
-
 <h2 id="multi">Multiple value arguments</h2>
+
+Nearly every program I write has a list or array in it.  And sometimes one of them needs to be a command line argument as well.  Argument deals with this seemlessly.  As you would expect, it requires the `@Arg` annotation.
+
+    @Arg
+    private File[] inputFiles;
+
+Argument will then take all file names after the `--inputFiles` argument and populate the array.  As mentioned before it is likely that you would want to add the `positional=true` on this argument so that the user does not have to type `--inputFiles`
+
+It is also likely that you may want to limit the number if files that your program will accept.
+
+    @Arg(multiMin=1, multiMax=3)
+    private List<File> inputFiles;
+
+You will notice that 1, 2, or 3 files can be entered.  But also noticed that I changed it from an array to a List.  Argument will deal with either just fine.
+
+Only booleans can not be treated as multiple, any other type is ok.
 
 <h2 id="verification">Verification of User Input</h2>
 
@@ -140,6 +154,8 @@ You can have more than one positional argument in your program; they are process
 
 <h2 id="help">Self-documenting Help</h2>
 
+
+<h2 id="embedded">Embedded Parsers</h2>
 
 <h2 id="sources">Argument input from many sources</h2>
 

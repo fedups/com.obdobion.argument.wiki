@@ -7,14 +7,6 @@
     * [CamelCaps](#camelcaps)
     * [Metaphone](#metaphone)
     * [Unnamed](*positional)
-* [Argument input from many sources](#sources)
-    * [Command Line](#commandline)
-    * [XML](#xml)
-    * [Properties File](#propertiesfile)
-    * [Special handling](#handling)
-        * [Comments](#comments)
-        * [Include Files](#includes)
-        * [Reset to default](#reset)
 * [Embedded Parsers](#embedded)
 * [Multiple value arguments](#multi)
 * [Verification of User Input](#verification)
@@ -26,7 +18,15 @@
     * [Regular Expressions](#regex)
     * [In List](#inlist)
     * [In Enum List](#enum)
-* [Help](#help)
+* [Self-documenting Help](#help)
+* [Argument input from other sources](#sources)
+    * [Command Line](#commandline)
+    * [XML](#xml)
+    * [Properties File](#propertiesfile)
+    * [Special handling](#handling)
+        * [Comments](#comments)
+        * [Include Files](#includes)
+        * [Reset to default](#reset)
 
 <h2 id="annotations">Define your parser with annotations</h2>
 
@@ -121,17 +121,6 @@ A good example of needing a position (unnamed) argument is when your program doe
 
 You can have more than one positional argument in your program; they are processed in the order they are defined.  The parser of Argument essentially processes all named arguments and what is left is either positional or an error.  Each positional argument takes what it needs from what is left.
 
-<h2 id="sources">Argument input from many sources</h2>
-
-<h3 id="commandline">Command Line</h3>
-<h3 id="xml">XML</h3>
-<h3 id="propertiesfile">Properties File</h3>
-<h3 id="handling">Special handling</h3>
-
-<h4 id="comments">Comments</h4>
-<h4 id="includes">Include Files</h4>
-<h4 id="reset">Reset to default</h4>
-
 <h2 id="embedded">Embedded Parsers</h2>
 
 <h2 id="multi">Multiple value arguments</h2>
@@ -149,5 +138,16 @@ You can have more than one positional argument in your program; they are process
 <h3 id="inlist">In List</h3>
 <h3 id="enum">In Enum List</h3>
 
-<h2 id="help">Help</h2>
+<h2 id="help">Self-documenting Help</h2>
 
+
+<h2 id="sources">Argument input from many sources</h2>
+
+<h3 id="commandline">Command Line</h3>
+<h3 id="xml">XML</h3>
+<h3 id="propertiesfile">Properties File</h3>
+<h3 id="handling">Special handling</h3>
+
+<h4 id="comments">Comments</h4>
+<h4 id="includes">Include Files</h4>
+<h4 id="reset">Reset to default</h4>

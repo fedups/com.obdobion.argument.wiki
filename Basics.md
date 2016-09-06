@@ -62,7 +62,15 @@ Any portion of the beginning of the full name can be used on the command line as
 Case is not important for full word names.  `--confirmexec` and `--CONFIRMEXEC` mean the same thing.
 
 <h3 id="camelcaps">CamelCaps</h3>
+
+CamelCaps is a standard within the Java community.  Most IDEs will let you use camelcaps to lookup classes and method names.  Argument also allows the option of letting the user specify the camelcap version of the full word name.  A camelcap specification is always prefixed like a full word, with two dashes (`--`).
+
+A camelcap version of a word is to take the first letter and every following capital letter.  So `--CE` is the same as `--confirmExecution`.  Care must be taken when allowing camelcaps for an argument in that no two arguments can have the same camelcaps.
+
 <h3 id="metaphone">Metaphone</h3>
+
+Allowing minor mispellings in full name arguments is handled with the metaphone algorithm.  This is optional.  If you specify it there is a restriction that no two arguments can evaluate to the same metaphone encoding.
+
 <h3 id="positional">Unnamed</h3>
 
 <h2 id="annotations">Define your parser annotations</h2>

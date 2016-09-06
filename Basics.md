@@ -3,7 +3,6 @@
 * [Argument Names](#argnames)
     * [Single character argument names](#charname)
     * [Full word argument names](#wordname)
-    * [phrase argument names](#phrase)
     * [CamelCaps](#camelcaps)
     * [Metaphone](#metaphone)
     * [Unnamed](*positional)
@@ -49,8 +48,19 @@ There can be many different names that an argument can have at the same time.  T
 Notice that the single character name is prefixed with a single `-` while all other variations of the name are prefixed with a double dash (`--`).
 
 <h3 id="charname">Single character argument names</h3>
+
+A single character argument name is what most power users will be looking for.  Use the "shortName" annotation parameter to specify the character for an argument.  All single character names are specified on the command line with a single dash (`-`).  A single character name is optional.
+
+Case is important for single character names: `-c` is different than `-C`.
+
 <h3 id="wordname">Full word argument names</h3>
-<h3 id="phrase">phrase argument names</h3>
+
+A full word argument name is a much more descriptive way to reference the argument.  The command line becomes very description of what the arguments are doing when the user uses the full name.  All full name arguments are prefixed with a double dash (`--`).  A full word name is optional.
+
+Any portion of the beginning of the full name can be used on the command line as long as it uniquely identifies a specific argument.  If you have two arguments named `--confirmExecution` and `--confirmReport` then `--confirm` would produce an error response whereas `--confirmE` would work as expected.
+
+Case is not important for full word names.  `--confirmexec` and `--CONFIRMEXEC` mean the same thing.
+
 <h3 id="camelcaps">CamelCaps</h3>
 <h3 id="metaphone">Metaphone</h3>
 <h3 id="positional">Unnamed</h3>

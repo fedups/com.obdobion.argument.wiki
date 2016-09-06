@@ -14,8 +14,8 @@
     * [Default values](#defaults)
 * [Constraints](#constraints)
     * [Ranges](#ranges)
-    * [Regular Expressions](#regex)
     * [In List](#inlist)
+    * [Regular Expressions](#regex)
     * [In Enum List](#enum)
 * [Self-documenting Help](#help)
 * [Embedded Parsers](#embedded)
@@ -184,7 +184,7 @@ And this would give you a 2 entry array with 5 and 25 in it.
 
 <h2 id="constraints">Constraints</h2>
 
-It is sometimes advantageous to control what the user can load into your program's variables.  Constraints can be placed on the input using some parameters to the `@Arg` annotation.
+It is sometimes advantageous to control what the user can load into your program's variables.  Constraints can be placed on the input using some parameters to the `@Arg` annotation.  There is a constraint regarding the use of constraints; only one constraint per argument is allowed.
 
 <h3 id="ranges">Ranges</h3>
 
@@ -201,8 +201,37 @@ If positive values is all you want then use this.
     private int lineNumber;
 
 <h3 id="inlist">In List</h3>
-<h3 id="enum">In Enum List</h3>
+
+An argument can be limited to the items in a list.
+
+    @Arg(inList={"high","medium","low"})
+    private String difficulty;
+
+Case would not matter in this example but only these three words could be entered on the command line.  Actually, since partial words are acceptable, "h", "m", and "l" would be the minimally acceptable values.
+
+    > ... --difficulty medium
+
+and
+
+    > ... --difficulty m
+
+would have the same meaning.
+
 <h3 id="regex">Regular Expressions</h3>
+
+You can control the data using regular expressions.  As an example, you can force the user to conform to the pattern of a social security number.
+
+    @Arg(matches="[0-9]{3}-[0-9]{2}-[0-9]{4}"
+         allowCamelCaps=true)
+    private String socialSecurityNumber;
+
+I am also sneaking camelcaps into this example so that the commandline is easier.
+
+    > ... --SSN "123-45-6789"
+
+Any other format of a social security number would fail.
+
+<h3 id="enum">In Enum List</h3>
 
 <h2 id="help">Self-documenting Help</h2>
 

@@ -238,16 +238,75 @@ Any other format of a social security number would fail.
     @Arg
     private MemoryType type;
 
-Since MemoryType is an Enum the possible values allowed on the command line would be the associated with the MemoryType Enum; `HEAP` and `NON_HEAP`.  Anything else would be an error.
+Since MemoryType is an Enum the possible values allowed on the command line would be those associated with the MemoryType Enum; `HEAP` and `NON_HEAP`.  Anything else would be an error.
 
-But there is the possibility that you want to define a String but also limit the possible entries to be what was defined in an enum.  Then `inEnum` is an option for you.
+But there is the possibility that you want to define a String and limit the possible entries to be what was defined in an Enum.  Then `inEnum` is an option for you.
 
     @Arg(inEnum="java.lang.management.MemoryType")
     private String type;
 
-`inList={"HEAP","NON_HEAP"}` would also be an option but not as dynamic.
+`inList={"HEAP","NON_HEAP"}` would also be an option but not as dynamic.  For that matter a pattern would work as well, but it gets a little obscure doing this: `matches="HEAP|NON_HEAP"`.
 
 <h2 id="help">Self-documenting Help</h2>
+
+If Argument is used to process the command line then `--help` is always available for the user.  So is `-?` to obtain a briefer version of help.  This help is crafted by Argument based on the annotations that you provide.
+
+`--help` provides a man-page like representation of the command line arguments.  This is an example of the "calc" command in the "howto" sample program.  First, an excerpt from the Java code that annotates the variables.
+
+    @Arg(positional = true,
+            caseSensitive = true,
+            help = "An algebraic equation that will be solved.  Quotes around the entire equation are usually necessary since special math characters are also special to command line arguments in general.")
+    private Equ                          equation;
+
+    @Arg(longName = "rpn",
+            shortName = 'r',
+            help = "Shows the \"reverse polish notation\" for the previously evaluated equation.")
+    private boolean                      showRPN;
+
+    @Arg(shortName = 'd',
+            allowCamelCaps = true,
+            defaultValues = "3",
+            help = "The number of decimal places to show for floating point results.")
+    private int                          decimalPlaces;
+
+    @Arg(help = "All stored memory (variables) will be cleared.")
+    private boolean                      clear;
+
+    @Arg(allowCamelCaps = true,
+            help = "Show Memory")
+    private boolean                      showMemory;
+
+This is the help message that the user gets by typing in the request: `calc --help`.
+
+    calc. You can use this command to try out anything you can do with the
+    Algebrain package.  This is a demonstration of the 'Calendar' package.  Use
+    this link to read about it.
+    https://github.com/fedups/com.obdobion.algebrain/wiki
+
+    [<equ>]                      An algebraic equation that will be solved.  Quotes
+                                 around the entire equation are usually necessary
+                                 since special math characters are also special to
+                                 command line arguments in general. Upper vs lower
+                                 case matters.
+
+    [-r --rpn]                   Shows the "reverse polish notation" for the
+                                 previously evaluated equation.
+
+    [-d --decimalPlaces --DP <integer>]  The number of decimal places to show for
+                                 floating point results. If unspecified, the
+                                 default will be 3.
+
+    [--clear]                    All stored memory (variables) will be cleared.
+
+    [--showMemory --SM]          Show Memory
+
+And this is what is shown to the user if they enter `calc -?`
+
+    [<equ>]                      An algebraic equation that will be solve
+    [-r --rpn]                   Shows the "reverse polish notation" for
+    [-d --decimalPlaces --DP <integer>]  The number of decimal places to show for
+    [--clear]                    All stored memory (variables) will be cl
+    [--showMemory --SM]          Show Memory
 
 
 <h2 id="embedded">Embedded Parsers</h2>

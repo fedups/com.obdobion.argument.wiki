@@ -141,9 +141,46 @@ Only booleans can not be treated as multiple, any other type is ok.
 
 <h2 id="verification">Verification of User Input</h2>
 
+Is the user's input required, or not?  Does it matter whether or not they enter upper-case or lower-case?  These are some of the more generic questions that need to be dealt with.  There are more detailed "constraints" that prohibit certain input or limit it.
+
 <h3 id="required">Required</h3>
+
+If you need to make sure that the user specifies a specific argument then use the required parameter to the `@Arg` annotation.
+
+    @Arg(required=true)
+    private boolean confirm;
+
+Coding the annotation like this would require that the user enter `--confirm` on the command line.  This could be useful to ensure that something potentially destructive does not inadvertently happen.
+
 <h3 id="case">Case-sensitive option</h3>
+
+Case can sometimes matter, like in Linux file names, or in a message to be sent to people.  In a lot of cases it does not matter.
+
+    @Arg(caseSensitive=true)
+    private File inputFile;
+
+If the variable is not case-sensitive then all input will be converted to lowercase.
+
 <h3 id="defaults">Default values</h3>
+
+So you have this variable in your program that normally has an expected value but you want to allow the user the option of changing that value.  The normal value would be the default.
+
+    @Arg(defaultValues="80")
+    private int columnWidth;
+
+If the user does not enter `--columnWidth` on the command line then the `int` will have a value of 80.
+
+The parameter `defaultValues` is plural because it can also be used to provide values for an array or a List.  Although this is less likely to be needed, here is an example.
+
+    @Arg(defaultValues={"4", "16", "24", "50"})
+    private int[] tabLocations;
+
+If the user enters anything for `--tabLocations` then the entire defaultValues is ignored.  Their command line may look like this for instance.
+
+    > ... --tabLocations 5 25
+
+And this would give you a 2 entry array with 5 and 25 in it.
+    
 
 <h2 id="constraints">Constraints</h2>
 

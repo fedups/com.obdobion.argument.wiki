@@ -1,13 +1,12 @@
 
 <h2>Feature List</h2>
+* [Define your parser annotations](#annotations)
 * [Argument Names](#argnames)
     * [Single character argument names](#charname)
     * [Full word argument names](#wordname)
     * [CamelCaps](#camelcaps)
     * [Metaphone](#metaphone)
     * [Unnamed](*positional)
-* [Define your parser annotations](#annotations)
-    * [Variables loaded] (#loaded)
 * [Argument input from many sources](#sources)
     * [Command Line](#commandline)
     * [XML](#xml)
@@ -28,6 +27,48 @@
     * [In List](#inlist)
     * [In Enum List](#enum)
 * [Help](#help)
+
+<h2 id="annotations">Define your parser with annotations</h2>
+
+There are only two things you need to do in order to have Argument handle your command line.
+
+1. Annotate the variables in your program
+2. Tell Argument to load the command line into those variables
+
+Annotations are common for adding functionality to Java programs.  Argument adds one more annotation to the mix: `@Arg`.  This is a annotation for variable definitions.  It provides the necessary instructions to allow the variable to be set by your user from the command line.  It is entirely possible that `@Arg` with no supporting parameters is all that you need to specify.  
+
+    @Arg
+    private String message;
+
+But there is a rich set of parameters that can greatly enhance the command-line experience.  Here are a few as a sample:
+
+    @Arg(
+      shortName='p', 
+      longName="linesPerPage",
+      range={"45", "65"},
+      required=true,
+      allowCamelCaps=true,
+      allowMetaphone=true)
+    private int linesPerPageInt;
+
+Argument needs both things I mentioned, the Arg annotations, and the instruction to load them.  Loading them is simple.
+
+    CmdLine.load(args, this);
+
+`args` is the String array provided to your `main` method and `this` is the class that owns the annotated variables.  The flexibility of this is huge.  The `args` can be any String array, not just the one from the command-line.  And `this` can be an instance of any class that has `@Arg` annotations in it.  I like to use a class I write called 'Context' for each of my apps.  I annotate variables within the Context and then pass Context around within the application.  It might look something like this...
+
+    public class Context {
+        @Arg
+        private File inputFile;
+    }
+
+    ... main(String[] args) { ...
+
+        Context context = new Context();
+        CmdLine.load(args, context);
+    ...
+
+Of course this is just my preference.  There are many ways of using "Argument".    
 
 <h2 id="argnames">Argument Names</h2>
 
@@ -79,10 +120,6 @@ A good example of needing a position (unnamed) argument is when your program doe
     private File inputFile;
 
 You can have more than one positional argument in your program; they are processed in the order they are defined.  The parser of Argument essentially processes all named arguments and what is left is either positional or an error.  Each positional argument takes what it needs from what is left.
-
-<h2 id="annotations">Define your parser with annotations</h2>
-
-<h3 id="loaded">Variables loaded</h3>
 
 <h2 id="sources">Argument input from many sources</h2>
 

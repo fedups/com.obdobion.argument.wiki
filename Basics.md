@@ -233,6 +233,20 @@ Any other format of a social security number would fail.
 
 <h3 id="enum">In Enum List</h3>
 
+"inEnum" is a special case that is not usually required.  Normally a command line would be limited to the values of the enum that was being loaded.
+
+    @Arg
+    private MemoryType type;
+
+Since MemoryType is an Enum the possible values allowed on the command line would be the associated with the MemoryType Enum; `HEAP` and `NON_HEAP`.  Anything else would be an error.
+
+But there is the possibility that you want to define a String but also limit the possible entries to be what was defined in an enum.  Then `inEnum` is an option for you.
+
+    @Arg(inEnum="java.lang.management.MemoryType")
+    private String type;
+
+`inList={"HEAP","NON_HEAP"}` would also be an option but not as dynamic.
+
 <h2 id="help">Self-documenting Help</h2>
 
 

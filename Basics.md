@@ -1,6 +1,6 @@
 
 <h2>Feature List</h2>
-* [Define your parser annotations](./Basics#annotations)
+* [Define your parser annotations](#annotations)
 * [Argument Names](#argnames)
     * [Single character argument names](#charname)
     * [Full word argument names](#wordname)
@@ -20,7 +20,7 @@
 * [Self-documenting Help](#help)
 
 
-<h2 id="annotations">Define your parser with annotations</h2>
+<h2 name="annotations">Define your parser with annotations</h2>
 
 There are only two things you need to do in order to have Argument handle your command line.
 
@@ -62,7 +62,7 @@ Argument needs both things I mentioned, the Arg annotations, and the instruction
 
 Of course this is just my preference.  There are many ways of using "Argument".    
 
-<h2 id="argnames">Argument Names</h2>
+<h2 name="argnames">Argument Names</h2>
 
 Every argument needs a name - well almost.  There is the possibility that the argument is "unnamed" or positional.  But otherwise it needs a name.  You can take the default for the name or override it to be just about whatever  you want.  The default is the name of the variable.
 
@@ -80,13 +80,13 @@ There can be many different names that an argument can have at the same time.  T
 
 Notice that the single character name is prefixed with a single `-` while all other variations of the name are prefixed with a double dash (`--`).
 
-<h3 id="charname">Single character argument names</h3>
+<h3 name="charname">Single character argument names</h3>
 
 A single character argument name is what most power users will be looking for.  Use the "shortName" annotation parameter to specify the character for an argument.  All single character names are specified on the command line with a single dash (`-`).  A single character name is optional.
 
 Case is important for single character names: `-c` is different than `-C`.
 
-<h3 id="wordname">Full word argument names</h3>
+<h3 name="wordname">Full word argument names</h3>
 
 A full word argument name is a much more descriptive way to reference the argument.  The command line becomes very description of what the arguments are doing when the user uses the full name.  All full name arguments are prefixed with a double dash (`--`).  A full word name is optional.
 
@@ -94,17 +94,17 @@ Any portion of the beginning of the full name can be used on the command line as
 
 Case is not important for full word names.  `--confirmexec` and `--CONFIRMEXEC` mean the same thing.
 
-<h3 id="camelcaps">CamelCaps</h3>
+<h3 name="camelcaps">CamelCaps</h3>
 
 CamelCaps is a standard within the Java community.  Most IDEs will let you use camelcaps to lookup classes and method names.  Argument also allows the option of letting the user specify the camelcap version of the full word name.  A camelcap specification is always prefixed like a full word, with two dashes (`--`).
 
 A camelcap version of a word is to take the first letter and every following capital letter.  So `--CE` is the same as `--confirmExecution`.  Care must be taken when allowing camelcaps for an argument in that no two arguments can have the same camelcaps.
 
-<h3 id="metaphone">Metaphone</h3>
+<h3 name="metaphone">Metaphone</h3>
 
 Allowing minor mispellings in full name arguments is handled with the metaphone algorithm.  This is optional.  If you specify it there is a restriction that no two arguments can evaluate to the same metaphone encoding.
 
-<h3 id="positional">Unnamed</h3>
+<h3 name="positional">Unnamed</h3>
 
 A good example of needing a position (unnamed) argument is when your program does some processing on a file.  Most often you would like your user to just type the file name and not have to provide something like `yourProgram --inputFile <filename>`.  The preferred approach would be to use a positional argument instead `yourProgram <filename>`.
 
@@ -113,7 +113,7 @@ A good example of needing a position (unnamed) argument is when your program doe
 
 You can have more than one positional argument in your program; they are processed in the order they are defined.  The parser of Argument essentially processes all named arguments and what is left is either positional or an error.  Each positional argument takes what it needs from what is left.
 
-<h2 id="multi">Multiple value arguments</h2>
+<h2 name="multi">Multiple value arguments</h2>
 
 Nearly every program I write has a list or array in it.  And sometimes one of them needs to be a command line argument as well.  Argument deals with this seemlessly.  As you would expect, it requires the `@Arg` annotation.
 
@@ -131,11 +131,11 @@ You will notice that 1, 2, or 3 files can be entered.  But also noticed that I c
 
 Only booleans can not be treated as multiple, any other type is ok.
 
-<h2 id="verification">Verification of User Input</h2>
+<h2 name="verification">Verification of User Input</h2>
 
 Is the user's input required, or not?  Does it matter whether or not they enter upper-case or lower-case?  These are some of the more generic questions that need to be dealt with.  There are more detailed "constraints" that prohibit certain input or limit it covered in a later section.
 
-<h3 id="required">Required</h3>
+<h3 name="required">Required</h3>
 
 If you need to make sure that the user specifies a specific argument then use the required parameter to the `@Arg` annotation.
 
@@ -144,7 +144,7 @@ If you need to make sure that the user specifies a specific argument then use th
 
 Coding the annotation like this would require that the user enter `--confirm` on the command line.  This could be useful to ensure that something potentially destructive does not inadvertently happen.
 
-<h3 id="case">Case-sensitive option</h3>
+<h3 name="case">Case-sensitive option</h3>
 
 Case can sometimes matter, like in Linux file names, or in a message to be sent to people.  In a lot of cases it does not matter.
 
@@ -153,7 +153,7 @@ Case can sometimes matter, like in Linux file names, or in a message to be sent 
 
 If the variable is not case-sensitive then all input will be converted to lowercase.
 
-<h3 id="defaults">Default values</h3>
+<h3 name="defaults">Default values</h3>
 
 So you have this variable in your program that normally has an expected value but you want to allow the user the option of changing that value.  The normal value would be the default.
 
@@ -174,11 +174,11 @@ If the user enters anything for `--tabLocations` then the entire defaultValues i
 And this would give you a 2 entry array with 5 and 25 in it.
     
 
-<h2 id="constraints">Constraints</h2>
+<h2 name="constraints">Constraints</h2>
 
 It is sometimes advantageous to control what the user can load into your program's variables.  Constraints can be placed on the input using some parameters to the `@Arg` annotation.  There is a constraint regarding the use of constraints; only one constraint per argument is allowed.
 
-<h3 id="ranges">Ranges</h3>
+<h3 name="ranges">Ranges</h3>
 
 A range can be applied to most types of variables.  But usually this is a numeric constraint.  Maybe you need to limit the input to be a reasonable birth year.
 
@@ -192,7 +192,7 @@ If positive values is all you want then use this.
     @Arg(range="1")
     private int lineNumber;
 
-<h3 id="inlist">In List</h3>
+<h3 name="inlist">In List</h3>
 
 An argument can be limited to the items in a list.
 
@@ -209,7 +209,7 @@ and
 
 would have the same meaning.
 
-<h3 id="regex">Regular Expressions</h3>
+<h3 name="regex">Regular Expressions</h3>
 
 You can control the data using regular expressions.  As an example, you can force the user to conform to the pattern of a social security number.
 
@@ -223,7 +223,7 @@ I am also sneaking camelcaps into this example so that the commandline is easier
 
 Any other format of a social security number would fail.
 
-<h3 id="enum">In Enum List</h3>
+<h3 name="enum">In Enum List</h3>
 
 "inEnum" is a special case that is not usually required.  Normally a command line would be limited to the values of the enum that was being loaded.
 
@@ -239,7 +239,7 @@ But there is the possibility that you want to define a String and limit the poss
 
 `inList={"HEAP","NON_HEAP"}` would also be an option but not as dynamic.  For that matter a pattern would work as well, but it gets a little obscure doing this: `matches="HEAP|NON_HEAP"`.
 
-<h2 id="help">Self-documenting Help</h2>
+<h2 name="help">Self-documenting Help</h2>
 
 If Argument is used to process the command line then `--help` is always available for the user.  So is `-?` to obtain a briefer version of help.  This help is crafted by Argument based on the annotations that you provide.
 

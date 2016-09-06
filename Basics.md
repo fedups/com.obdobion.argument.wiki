@@ -32,6 +32,19 @@
 
 <h2 id="argnames">Argument Names</h2>
 
+Every argument needs a name - well almost.  There is the possibility that the argument is "unnamed" or positional.  But otherwise it needs a name.  You can take the default for the name or override it to be just about whatever  you want.  The default is the name of the variable.
+
+It is this name (or lack thereof) that the user of your command-line will need to know in order to specify a value for the argument in the form of "`--<name> <value>`".
+
+There can be many different names that an argument can have at the same time.  The user at the command-line can use any of these alternatives and the result will be the same.
+
+1. A single character (`-c`). 
+1. A full word (`--confirmExecution`) 
+1. A partial, but unique, part of the full word (`--c`, `--co`, `--con`, `--conf`, `--confi`, `--confir`) 
+1. Camel-caps of the full word (`--CE`) 
+
+Notice that the single character name is prefixed with a single `-` while all other variations of the name are prefixed with a double dash (`--`).
+
 <h3 id="charname">Single character argument names</h3>
 <h3 id="wordname">Full word argument names</h3>
 <h3 id="phrase">phrase argument names</h3>

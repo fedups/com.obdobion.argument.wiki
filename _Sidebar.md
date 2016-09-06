@@ -1,3 +1,4 @@
 * [[Home]]
 * [[Basics]]
+* [[Advanced]]
 * [[Syntax]]

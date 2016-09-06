@@ -1,6 +1,6 @@
 
 <h2>Feature List</h2>
-* [Define your parser annotations](.#annotations)
+* [Define your parser annotations](./Basics#annotations)
 * [Argument Names](#argnames)
     * [Single character argument names](#charname)
     * [Full word argument names](#wordname)

@@ -15,4 +15,6 @@ It is as simple as the following to display a message on the console.
 
 Then the user would enter this on the command line.
 
-`> java MyTest --message "Hello World"`
+`> ... MyTest --message "Hello World"`
+
+The ... is there because you have so many options of packaging and executing this sample program.  I would just run this within Eclipse and not package it up at all.

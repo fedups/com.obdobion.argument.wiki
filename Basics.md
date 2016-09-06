@@ -73,7 +73,14 @@ Allowing minor mispellings in full name arguments is handled with the metaphone 
 
 <h3 id="positional">Unnamed</h3>
 
-<h2 id="annotations">Define your parser annotations</h2>
+A good example of needing a position (unnamed) argument is when your program does some processing on a file.  Most often you would like your user to just type the file name and not have to provide something like `yourProgram --inputFile <filename>`.  The preferred approach would be to use a positional argument instead `yourProgram <filename>`.
+
+    @Arg(positional=true)
+    private File inputFile;
+
+You can have more than one positional argument in your program; they are processed in the order they are defined.  The parser of Argument essentially processes all named arguments and what is left is either positional or an error.  Each positional argument takes what it needs from what is left.
+
+<h2 id="annotations">Define your parser with annotations</h2>
 
 <h3 id="loaded">Variables loaded</h3>
 

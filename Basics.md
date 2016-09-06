@@ -141,7 +141,7 @@ Only booleans can not be treated as multiple, any other type is ok.
 
 <h2 id="verification">Verification of User Input</h2>
 
-Is the user's input required, or not?  Does it matter whether or not they enter upper-case or lower-case?  These are some of the more generic questions that need to be dealt with.  There are more detailed "constraints" that prohibit certain input or limit it.
+Is the user's input required, or not?  Does it matter whether or not they enter upper-case or lower-case?  These are some of the more generic questions that need to be dealt with.  There are more detailed "constraints" that prohibit certain input or limit it covered in a later section.
 
 <h3 id="required">Required</h3>
 
@@ -184,10 +184,25 @@ And this would give you a 2 entry array with 5 and 25 in it.
 
 <h2 id="constraints">Constraints</h2>
 
+It is sometimes advantageous to control what the user can load into your program's variables.  Constraints can be placed on the input using some parameters to the `@Arg` annotation.
+
 <h3 id="ranges">Ranges</h3>
-<h3 id="regex">Regular Expressions</h3>
+
+A range can be applied to most types of variables.  But usually this is a numeric constraint.  Maybe you need to limit the input to be a reasonable birth year.
+
+    @Arg(range={"1920","2016"})
+    private int birthYear;
+
+This is inclusive so someone born in 1920 or 2016 or anywhere in between will be valid.
+
+If positive values is all you want then use this.
+
+    @Arg(range="1")
+    private int lineNumber;
+
 <h3 id="inlist">In List</h3>
 <h3 id="enum">In Enum List</h3>
+<h3 id="regex">Regular Expressions</h3>
 
 <h2 id="help">Self-documenting Help</h2>
 

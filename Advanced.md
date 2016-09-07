@@ -2,6 +2,8 @@
 * [Polymorphism](#poly)
     * [Specify an Instance Class](#instanceClass)
     * [Using Factories](#factories)
+        * [Factory using a simple String argument](#selfRef)
+        * [Factory using an owned variable](#owned)
 * [Argument input from other sources](#sources)
     * [Command Line](#commandline)
     * [XML](#xml)
@@ -80,7 +82,7 @@ The only allowable command line that the user would be able to enter is variatio
 
 And it would create a list of Object instances.  Not very useful.  I don't want to take this obviously contrived example too far but it is useful to show a few things about Argument that can easily be extrapolated into your application.
 
-The question is, "How to get useful instances into a polymorphic collection?".  One answer is by providing an "instanceClass" parameter to the annotation.  Another is to go full-blown factory generator.  Lets start with the instanceClass.
+The question is, "How to get useful instances into a polymorphic collection?".  One answer is by providing an "instanceClass" parameter to the annotation.  Another is to go full-blown [factory generator](#instanceClass).  Lets start with the instanceClass.
 
 <h3 name="instanceClass">Using InstanceClass</h3>
 
@@ -118,7 +120,93 @@ This would create a List (myListOfAnything) with 3 entries, 2 of them instances 
 
 <h3 name="factories">Using Factories</h3>
 
-Factories produce instances of classes based on logic.  Argument has a few annotation parameters to have a factory of yours called each time a new instance needs to be created for the variable that is being annotated.
+Factories produce instances of classes based on logic.  Argument has a few annotation parameters to have a factory of yours called each time a new instance needs to be created for the variable that is being annotated.  These examples are a bit involved to set up but in a real application these types of relationships can be quite normal.
+
+<h4 name="selfRef">Factory using a simple String argument</h4>
+
+The factory method that we are interfacing to in these examples is one that expects a String as its only argument.  This is implemented on the interface as a static method.
+
+This is the interface used for the List. 
+
+    public interface IAnimal {
+        static public IAnimal create(final String sound)
+        {
+            if ("meow".equals(sound))
+                return new Cat();
+            if ("woof".equals(sound))
+                return new Dog();
+            return new CatDog();
+        }
+    }
+
+These are the concrete implementations of the IAnimal interface.
+
+    public class Cat    implements IAnimal {}
+    public class Dog    implements IAnimal {}
+    public class CatDog implements IAnimal {}
+
+And this is the List that will contain the instances that are generated based on command line input.
+
+    @Arg(
+        factoryMethod = "create",
+        factoryArgName = Arg.SELF_REFERENCING_ARGNAME)
+    private List<IAnimal> animals;
+
+The factoryMethod identifies the method that will be called when a Argument creates a new instance of this List.  Since `create` is defined on the IAnimal interface Argument will find it without any additional information.  The `SELF_REFERENCE_ARGNAME` means that a String will be entered by the user whenever `--animals` is used.
+
+Your user may want to define 2 animals by typing this at the command line.
+
+    >... --animals woof, meow
+
+The Strings (woof and meow) will be used as the parameter to the `create` method on IAnimal.
+
+
+<h4 name="owned">Factory using an owned variable</h4>
+
+In this example of creating instances using a factory I am going to use an annotated variable for the parameter to the factory method.  The variable is defined on the abstract super class of the concrete classes.
+
+This is the interface used for the List. 
+
+    public interface IAnimal {
+        static public IAnimal create(final String sound)
+        {
+            if ("meow".equals(sound))
+                return new Cat();
+            if ("woof".equals(sound))
+                return new Dog();
+            return new CatDog();
+        }
+    }
+
+The argument is defined on the abstract super class of all animals.
+
+    public abstract class Animal implements IAnimal {
+        @Arg(required = true)
+        private String sound;
+    }
+
+These are the concrete implementations of the Animal.
+
+    public class Cat    extends Animal {}
+    public class Dog    extends Animal {}
+    public class CatDog extends Animal {}
+
+And this is the List that will contain the instances that are generated based on command line input.
+
+    @Arg(
+        factoryMethod = "create",
+        factoryArgName = "sound",
+        instanceClass = "Animal")
+    private List<IAnimal> animals;
+
+The instanceClass overrides the type of the variable which was IAnimal.  Since IAnimal is an interface it does not have any variables defined and therefore can not have the "sound" argument annotated like it needs to be.  Because of this it is necessary to provide that variable on the abstract class and specify it as the instanceClass.
+
+Your user may want to define 2 animals by typing this at the command line.
+
+    >... --animals (--sound woof), (--sound meow)
+
+The Strings (woof and meow) will be used as the parameter to the `create` method on IAnimal.
+
 
 
 <h2 name="sources">Argument input from many sources</h2>

@@ -4,6 +4,7 @@
     * [Using Factories](#factories)
         * [Factory using a simple String argument](#selfRef)
         * [Factory using an owned variable](#owned)
+* [Annotating classes you don't own](#unowned)
 * [Argument input from other sources](#sources)
     * [Command Line](#commandline)
     * [XML](#xml)
@@ -207,6 +208,20 @@ Your user may want to define 2 animals by typing this at the command line.
 
 The Strings (woof and meow) will be used as the parameter to the `create` method on IAnimal.
 
+<h2 name="unowned">Annotating classes you don't own</h2>
+
+The `variable` parameter to the `@Arg` annotation lets you annotate classes you don't have access to modify.  This is typically the case if you want to have a Java class as an argument to your program.  In this example I am going to let the user enter a Dimension - a class coming straight from the JDK.
+
+    @Arg(longName="panel")
+    @Arg(variable = "width", positional = true, help = "The width of the dimension")
+    @Arg(variable = "height", positional = true, help = "The height of the dimension")
+    private Dimension       dim;
+
+The first `@Arg` annotation is for the `dim` variable itself.  It says that the user will be able to use `--panel` on the command line.  Between this `@Arg` and the actual variable there can be additional `@Arg` definitions that include the `variable` parameter.  Each variable parameter identifies a single variable in the class (Dimension in this example) and the remainder of the parameters behave as if the annotation was actually in the class.
+
+The user could enter this...
+
+    >... --panel(12, 4)
 
 
 <h2 name="sources">Argument input from many sources</h2>

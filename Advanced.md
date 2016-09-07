@@ -1,6 +1,7 @@
 * [Embedded Parsers](#embedded)
-* [Using Factories]
-* [Multiple Args for the same Variable]
+* [Polymorphism](#poly)
+    * [Specify an Instance Class](#instanceClass)
+    * [Using Factories](#factories)
 * [Argument input from other sources](#sources)
     * [Command Line](#commandline)
     * [XML](#xml)
@@ -64,6 +65,59 @@ And the user would enter it like this for 3 keys.
 Commas are optional, btw.  Every set of parentheses create an additional element in the array.  Argument is nothing if not flexible.  The user could also get the exact same results with this command by being more explicit.
 
     >... --key(field1, ASC) --key(field2, DESC) --key(anotherField)
+
+
+<h2 name"poly">Polymorphism</h2>
+
+Argument can manage a variable through annotations that implements an Interface or a super class of a hierarchy of concrete classes.  These are types that can not be created simply based on the definition.  This an extreme example and probably not what should be done.
+
+    @Arg
+    private List<Object> myListOfAnything;
+
+The only allowable command line that the user would be able to enter is variations of this.
+
+    > ... --myListOfAnything()
+
+And it would create a list of Object instances.  Not very useful.  I don't want to take this obviously contrived example too far but it is useful to show a few things about Argument that can easily be extrapolated into your application.
+
+The question is, "How to get useful instances into a polymorphic collection?".  One answer is by providing an "instanceClass" parameter to the annotation.  Another is to go full-blown factory generator.  Lets start with the instanceClass.
+
+<h3 name="instanceClass">Using InstanceClass</h3>
+
+InstanceClass is a parameter to the `@Arg` annotation.  It allows you to specify a class name that will be used to create instances when the argument is found on the command line.  First, lets make up a new class called SpecificInstance.
+
+    public class SpecificInstance {}
+
+And modify the previous example a bit so that Objects are not created, instead instances of SpecificInstance are.
+
+    @Arg (instanceClass="SpecificInstance")
+    private List<Object> myListOfAnything;
+
+There still is very limited user options on the command line, but now we have instances of SpecificInstance rather that the bland instances of Object.  Here we are creating a list of 2 SpecificInstance instances.
+
+    > ... --myListOfAnything()()
+
+If this is all we wanted then it would have been more straightforward to just create our list a little differently.  But since I am demonstrating polymorphism, we will push on defining yet another specific instance class, lets call it AnotherSpecificInstance because I feel extra creative.
+
+    public class AnotherSpecificInstance {}
+
+What I want to introduce here is using multiple `@Arg` annotations on the same variable.  We have to override the `longName` otherwise Argument would complain that there are duplicate long names since the variable name itself (myListOfAnything) is the default.
+
+    @Arg (longName="type1", instanceClass="SpecificInstance")
+    @Arg (longName="type2", instanceClass="AnotherSpecificInstance")
+    private List<Object> myListOfAnything;
+
+Now the user can enter this on the command line to create the proper instances...
+
+    > ... --type1()() --type2()
+
+This would create a List (myListOfAnything) with 3 entries, 2 of them instances of SpecificInstance and 1 being an instance of AnotherSpecificInstance.  Any number of `@Arg` definitions can be stacked on a variable in this way.
+
+
+<h3 name="factories">Using Factories</h3>
+
+Factories produce instances of classes based on logic.  Argument has a few annotation parameters to have a factory of yours called each time a new instance needs to be created for the variable that is being annotated.
+
 
 <h2 name="sources">Argument input from many sources</h2>
 

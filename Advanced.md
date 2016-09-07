@@ -84,7 +84,9 @@ The question is, "How to get useful instances into a polymorphic collection?".  
 
 <h3 name="instanceClass">Using InstanceClass</h3>
 
-InstanceClass is a parameter to the `@Arg` annotation.  It allows you to specify a class name that will be used to create instances when the argument is found on the command line.  First, lets make up a new class called SpecificInstance.
+InstanceClass is a parameter to the `@Arg` annotation.  It allows you to specify a class name that will be used to create instances when the argument is found on the command line.   Using instanceClass overrides the variable type which is usually used for creating instances.  Care must be taken to make certain that the instances that are created can be assigned to the variable - Argument will complain otherwise.
+
+First, lets make up a new class called SpecificInstance.
 
     public class SpecificInstance {}
 

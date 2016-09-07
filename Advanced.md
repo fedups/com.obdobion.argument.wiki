@@ -13,7 +13,7 @@
         * [Comments](#comments)
         * [Include Files](#includes)
         * [Reset to default](#reset)
-
+* [Exporting](#export)
 
 <h2 name="embedded">Embedded Parsers</h2>
 
@@ -226,11 +226,32 @@ The user could enter this...
 
 <h2 name="sources">Argument input from many sources</h2>
 
+Argument is able to read (and in the export section you will see that it can also write) from different sources.  Naturally it can read arguments from the command line.  But properties files and XML can also be used.
+
+Regardless of where the arguments are actually sourced from, each argument is always defined the same; with the @Arg annotation.  That is no different from one source to the next.  The difference is when you tell CmdLine to load the arguments.
+
 <h3 name="commandline">Command Line</h3>
+
+    CmdLine.load(instance, args);
+
+`instance` is the instance of the class that contains annotations.  And `args` is from the command-line, usually via the main method of your application.
+
 <h3 name="xml">XML</h3>
+
+    CmdLine.loadXml(instance, file);
+
+`instance` is the instance of the class that contains annotations.  And `file` is an instance of File that identifies the location of an XML file with arguments in it.
+
 <h3 name="propertiesfile">Properties File</h3>
+
+    CmdLine.loadProperties(instance, file);
+
+`instance` is the instance of the class that contains annotations.  And `file` is an instance of File that identifies the location of a properties file with arguments in it.
+
 <h3 name="handling">Special handling</h3>
 
 <h4 name="comments">Comments</h4>
 <h4 name="includes">Include Files</h4>
 <h4 name="reset">Reset to default</h4>
+
+<h2 name="export">Exporting</h2>

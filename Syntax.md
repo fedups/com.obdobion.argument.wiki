@@ -54,7 +54,7 @@ Indicates the argument from an embedded parser that is to be used as a String pa
 <h2 name="factoryMethod">factoryMethod</h2>
 ex: `@Arg(factoryMethod="com.obdobion.argument.InstantiatorTest$Finder.find")`
 
-Indicates the factory method to be used when creating an instance of this embedded parser.
+Indicates the factory method to be used when creating an instance of this embedded parser.  If the method is defined as a static method on the instance class of the variable then only the method name is needed (e.g.: `@Arg(factoryMethod=find)`).
 
 <h2 name="format">format</h2>
 ex: `@Arg(format="MM/dd/yyyy")`

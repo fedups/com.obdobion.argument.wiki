@@ -311,7 +311,7 @@ Lines with a '#' in the first position will be ignored.
 
 <h5 name="reset">Reset to default</h5>
 
-`!-<argnames>`
+`-!<argnames>` is useful when an include file sets a value and you need it to be something different.
 
 <h4 name="commentsP">Comments</h5>
 

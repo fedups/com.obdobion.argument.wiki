@@ -234,7 +234,7 @@ Regardless of where the arguments are actually sourced from, each argument is al
 
     CmdLine.load(instance, args);
 
-`instance` is the instance of the class that contains annotations.  And `args` is from the command-line, usually via the main method of your application.
+`instance` is the instance of the class that contains annotations.  And `args` is from the command-line, usually via the main method of your application.  There is not much additional to be said for command line input that I haven't already written.  Except that `args` is not necessarily assumed to come from the command line.  It can be any array of Strings.  The ["howto" application](https://github.com/fedups/com.obdobion.howto) I wrote to demonstrate this package uses an interactive console and sends the interactions to this `load` method.
 
 <h3 name="xml">XML</h3>
 

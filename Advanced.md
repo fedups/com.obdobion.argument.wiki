@@ -7,12 +7,15 @@
 * [Annotating classes you don't own](#unowned)
 * [Argument input from other sources](#sources)
     * [Command Line](#commandline)
-    * [XML](#xml)
     * [Properties File](#propertiesfile)
-    * [Special handling](#handling)
-        * [Comments](#comments)
-        * [Include Files](#includes)
-        * [Reset to default](#reset)
+        * [Embedded Parsers](#prope)
+        * [Multi-valued Arguments](#propm)
+        * [Positional Arguments](#propp)
+        * [Special handling](#handling)
+            * [Comments](#comments)
+            * [Include Files](#includes)
+            * [Reset to default](#reset)
+    * [XML](#xml)
 * [Exporting](#export)
 
 <h2 name="embedded">Embedded Parsers</h2>
@@ -236,16 +239,6 @@ Regardless of where the arguments are actually sourced from, each argument is al
 
 `instance` is the instance of the class that contains annotations.  And `args` is from the command-line, usually via the main method of your application.  There is not much additional to be said for command line input that I haven't already written.  Except that `args` is not necessarily assumed to come from the command line.  It can be any array of Strings.  The ["howto" application](https://github.com/fedups/com.obdobion.howto) I wrote to demonstrate this package uses an interactive console and sends the interactions to this `load` method.
 
-<h3 name="xml">XML</h3>
-
-    CmdLine.loadXml(instance, file);
-
-`instance` is the instance of the class that contains annotations.  And `file` is an instance of File that identifies the location of an XML file with arguments in it.
-
-<h4>Embedded Parsers in XML Files</h4>
-<h4>Multi-value Arguments in XML Files</h4>
-<h4>Positional Arguments in XML Files</h4>
-
 <h3 name="propertiesfile">Properties File</h3>
 
     CmdLine.loadProperties(instance, file);
@@ -254,7 +247,7 @@ Regardless of where the arguments are actually sourced from, each argument is al
 
 This makes Argument a real good fit for handling configuration files for your application.  Not just command lines.
 
-<h4>Embedded Parsers in Property Files</h4>
+<h4 name="prope">Embedded Parsers in Property Files</h4>
 
 In review, an embedded parser is when a variable with an @Arg annotation is of a type that also has @Arg annotations in it.  On the command line this depth is handled with parentheses (`--key (--field NAME --dir ASC)` as an example).  This is handled with `.`s in the properties file.  The key has the dots.  The value is the same.  The same specification would be written like this in a property file
 
@@ -273,7 +266,7 @@ And that SortKey has two fields annotated.
         @Arg private String dir;
     }
 
-<h4>Multi-value Arguments in Property Files</h4>
+<h4 name="propm">Multi-value Arguments in Property Files</h4>
 
 A multi-valued argument is one that the user can enter more than one value.  This is handled on the command line by following the key word with one or more values.  In a property file it is handle with an array type of notation.  In the previous section I use the SortKey example.  Usually sorts allow more than one key.  So lets expand that example accordingly.
 
@@ -289,7 +282,7 @@ This would have looked like this for a command line `--key(--field LastName --di
     key[1].field=FirstName
     key[1].dir=ASC
 
-<h4>Positional Arguments in Property Files</h4>
+<h4 name="propp">Positional Arguments in Property Files</h4>
 
 Positional arguments are not named, their value's location within the command determines which argument they belong to.  Again, for clarity sake, I am going to make the sort only allow for a single key.
 
@@ -308,10 +301,16 @@ The corresponding command line for arguments defined this way would be `--key(La
     key.=LastName
     key.=ASC
 
-<h3 name="handling">Special handling</h3>
+<h4 name="handling">Special handling</h4>
 
-<h4 name="comments">Comments</h4>
-<h4 name="includes">Include Files</h4>
-<h4 name="reset">Reset to default</h4>
+<h5 name="comments">Comments</h5>
+<h5 name="includes">Include Files</h5>
+<h5 name="reset">Reset to default</h5>
+
+<h3 name="xml">XML</h3>
+
+    CmdLine.loadXml(instance, file);
+
+`instance` is the instance of the class that contains annotations.  And `file` is an instance of File that identifies the location of an XML file with arguments in it.
 
 <h2 name="export">Exporting</h2>

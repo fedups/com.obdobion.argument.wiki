@@ -7,14 +7,14 @@
 * [Annotating classes you don't own](#unowned)
 * [Argument input from other sources](#sources)
     * [Command Line](#commandline)
+        * [Include Files](#includes)
+            * [Comments](#commentsCL)
+            * [Reset to default](#reset)
     * [Properties File](#propertiesfile)
         * [Embedded Parsers](#prope)
         * [Multi-valued Arguments](#propm)
         * [Positional Arguments](#propp)
-        * [Special handling](#handling)
-            * [Comments](#comments)
-            * [Include Files](#includes)
-            * [Reset to default](#reset)
+        * [Comments](#commentsP)
     * [XML](#xml)
 * [Exporting](#export)
 
@@ -301,11 +301,22 @@ The corresponding command line for arguments defined this way would be `--key(La
     key.=LastName
     key.=ASC
 
-<h4 name="handling">Special handling</h4>
+<h4 name="includes">Include Files</h4>
 
-<h5 name="comments">Comments</h5>
-<h5 name="includes">Include Files</h5>
+`@filename` is used to cause the contents of another file (filename) to be inserted at that point.
+
+<h5 name="commentsCL">Comments</h5>
+
+Lines with a '#' in the first position will be ignored.
+
 <h5 name="reset">Reset to default</h5>
+
+`!-<argnames>`
+
+<h4 name="commentsP">Comments</h5>
+
+Lines with a '#' in the first position will be ignored.
+
 
 <h3 name="xml">XML</h3>
 

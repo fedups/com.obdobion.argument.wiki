@@ -269,12 +269,44 @@ The assumption is that key is defined like this.
 And that SortKey has two fields annotated.
 
     public class SortKey {
-        @Arg String field;
-        @Arg String dir;
+        @Arg private String field;
+        @Arg private String dir;
     }
 
 <h4>Multi-value Arguments in Property Files</h4>
+
+A multi-valued argument is one that the user can enter more than one value.  This is handled on the command line by following the key word with one or more values.  In a property file it is handle with an array type of notation.  In the previous section I use the SortKey example.  Usually sorts allow more than one key.  So lets expand that example accordingly.
+
+The sort will now have the key defined as a multi-value argument.  That means I just made the variable an array.
+
+    @Arg
+    private SortKey[] key;
+
+This would have looked like this for a command line `--key(--field LastName --dir ASC) (--field FirstName --dir ASC)` to get an array of 2 SortKeys.  The corresponding format for a property file has the array notation.
+
+    key[0].field=LastName
+    key[0].dir=ASC
+    key[1].field=FirstName
+    key[1].dir=ASC
+
 <h4>Positional Arguments in Property Files</h4>
+
+Positional arguments are not named, their value's location within the command determines which argument they belong to.  Again, for clarity sake, I am going to make the sort only allow for a single key.
+
+    @Arg
+    private SortKey key;
+
+But the definition of the SortKey class will change to make both of the arguments positional.
+
+    public class SortKey {
+        @Arg(positional=true) private String field;
+        @Arg(positional=true) private String dir;
+    }
+
+The corresponding command line for arguments defined this way would be `--key(LastName ASC)`.  For a property file we have to handle the fact that there is no name associated with the key part.  So we just leave it empty.
+
+    key.=LastName
+    key.=ASC
 
 <h3 name="handling">Special handling</h3>
 

@@ -18,3 +18,5 @@ Then the user would enter this on the command line.
 `> ... MyTest --message "Hello World"`
 
 The ... is there because you have so many options of packaging and executing this sample program.  I would just run this within Eclipse and not package it up at all.
+
+This just barely touches on the features in Argument.  Take a look at the [[Basics]] first.  The side menu gives you the entry points into the rest of the documentation.

@@ -242,11 +242,39 @@ Regardless of where the arguments are actually sourced from, each argument is al
 
 `instance` is the instance of the class that contains annotations.  And `file` is an instance of File that identifies the location of an XML file with arguments in it.
 
+<h4>Embedded Parsers in XML Files</h4>
+<h4>Multi-value Arguments in XML Files</h4>
+<h4>Positional Arguments in XML Files</h4>
+
 <h3 name="propertiesfile">Properties File</h3>
 
     CmdLine.loadProperties(instance, file);
 
-`instance` is the instance of the class that contains annotations.  And `file` is an instance of File that identifies the location of a properties file with arguments in it.
+`instance` is the instance of the class that contains annotations.  And `file` is an instance of File that identifies the location of a properties file with arguments in it.  Properties files have the format of `key=value` on each line.  The `value` part of this is just the same as would be typed on the command line.  And for the most part the `key` part is the same as well.  But the key is a little different for embedded parsers, multiple value arguments, and positional arguments.
+
+This makes Argument a real good fit for handling configuration files for your application.  Not just command lines.
+
+<h4>Embedded Parsers in Property Files</h4>
+
+In review, an embedded parser is when a variable with an @Arg annotation is of a type that also has @Arg annotations in it.  On the command line this depth is handled with parentheses (`--key (--field NAME --dir ASC)` as an example).  This is handled with `.`s in the properties file.  The key has the dots.  The value is the same.  The same specification would be written like this in a property file
+
+    key.field=NAME
+    key.dir=ASC
+
+The assumption is that key is defined like this.
+
+    @Arg
+    private SortKey key;
+
+And that SortKey has two fields annotated.
+
+    public class SortKey {
+        @Arg String field;
+        @Arg String dir;
+    }
+
+<h4>Multi-value Arguments in Property Files</h4>
+<h4>Positional Arguments in Property Files</h4>
 
 <h3 name="handling">Special handling</h3>
 
